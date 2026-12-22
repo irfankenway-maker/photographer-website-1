@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#161513">
 <title>Paul Muadib Atreides, wedding and portrait photographer</title>
-<meta name="claude:search" content="A one-page portfolio website for a wedding and portrait photographer, with a photo gallery, soft scroll animations, a short about section and an email contact. Muted stone background and serif headings.">
+<meta name="claude:search" content="A one-page portfolio website for a wedding and portrait photographer, with a photo gallery, soft scroll animations, a short about section and an email contact. Dark background and serif headings.">
 <meta name="description" content="Paul Muadib Atreides photographs weddings and portraits with a calm, unhurried eye. See recent work and get in touch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,16 +20,16 @@
 -->
 <style>
   :root {
-    --wall: #e6e4df;        /* page: soft stone grey */
-    --mount: #d5d2cb;       /* empty photo frames */
-    --ink: #292724;
-    --soft: #57534c;
-    --rule: #bdb9b0;
+    --wall: #161513;        /* page: night desert */
+    --mount: #24221f;       /* empty photo frames */
+    --ink: #ece8e0;
+    --soft: #b4aea3;
+    --rule: #5a564e;
     --display: "Sorts Mill Goudy", "Iowan Old Style", Palatino, Georgia, serif;
     --body: "Figtree", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
     --edge: clamp(1.5rem, 6vw, 6rem);
     --section: clamp(6rem, 14vw, 12rem);
-    color-scheme: light;
+    color-scheme: dark;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -167,7 +168,7 @@
   /* Refinements */
   ::selection { background: var(--ink); color: var(--wall); }
   .hero h1, .contact h2 { text-wrap: balance; }
-  .frame { box-shadow: 0 30px 60px -40px rgb(60 52 40 / .45); }
+  .frame { box-shadow: 0 30px 60px -40px rgb(0 0 0 / .8); }
   .interlude { max-width: 62rem; text-align: center; padding-top: var(--section); }
   .words {
     font-family: var(--display);
@@ -267,7 +268,7 @@
       <figcaption>Venue visit. Excellent light, limited parking</figcaption>
     </figure>
     <figure>
-      <div class="frame"><span>Your photo here</span></div>
+      <div class="frame"><img src="https://images.unsplash.com/photo-1720535822212-4efd8c50b1d7?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Bride and groom embracing on a cliff above a desert river bend, her dress flying in the wind" style="object-position: 30% center"></div>
       <figcaption>A great house at peace. Rare. Suspicious, even</figcaption>
     </figure>
     <figure>
@@ -275,7 +276,7 @@
       <figcaption>The wedding transport arrived early</figcaption>
     </figure>
     <figure>
-      <div class="frame"><span>Your photo here</span></div>
+      <div class="frame"><img src="https://images.unsplash.com/photo-1526098896559-3faac6860eb1?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Bride and groom dancing and laughing among desert boulders" style="object-position: 48% center"></div>
       <figcaption>Dancing without rhythm, so as not to attract worms</figcaption>
     </figure>
   </section>
@@ -300,7 +301,7 @@
   </section>
 </main>
 
-<footer>Desert photographs from Unsplash. © 2026 Paul Muadib Atreides Photography</footer>
+<footer>Desert photographs from Unsplash, including Veronica Lybbert and Allison Heine. © 2026 Paul Muadib Atreides Photography</footer>
 
 <dialog class="viewer" aria-label="Photograph">
   <button type="button" class="close">Close</button>
