@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paul Muadib Atreides, wedding and portrait photographer</title>
+<meta name="claude:search" content="A one-page portfolio website for a wedding and portrait photographer, with a photo gallery, soft scroll animations, a short about section and an email contact. Muted stone background and serif headings.">
+<meta name="description" content="Paul Muadib Atreides photographs weddings and portraits with a calm, unhurried eye. See recent work and get in touch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&family=Sorts+Mill+Goudy:ital@0;1&display=swap" rel="stylesheet">
+<!--
+  TO MAKE THIS YOURS
+  1. Name: search for "Paul" and replace it.
+  2. Email: search for "lisanalghaib@gmail.com" and replace every instance.
+  3. Photos: inside each <div class="frame">, replace the <span> with
+     <img src="photos/your-file.jpg" alt="Describe the photo">
+     Upright (4:5) photos fit best; anything else is cropped from the centre.
+-->
+<style>
+  :root {
+    --wall: #e6e4df;        /* page: soft stone grey */
+    --mount: #d5d2cb;       /* empty photo frames */
+    --ink: #292724;
+    --soft: #57534c;
+    --rule: #bdb9b0;
+    --display: "Sorts Mill Goudy", "Iowan Old Style", Palatino, Georgia, serif;
+    --body: "Figtree", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    --edge: clamp(1.5rem, 6vw, 6rem);
+    --section: clamp(6rem, 14vw, 12rem);
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--wall);
+    color: var(--ink);
+    font: 400 1.0625rem/1.7 var(--body);
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; }
+  h1, h2 { font-family: var(--display); font-weight: 400; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
+
+  .wrap { width: 100%; max-width: 82rem; margin: 0 auto; padding-inline: var(--edge); }
+
+  /* Hero: deliberately short of a full screen, so the first photos show */
+  .hero {
+    min-height: min(68svh, 40rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-block: 4rem 3.5rem;
+  }
+  h1 {
+    font-size: clamp(3.25rem, 10vw, 7.5rem);
+    line-height: 1;
+    letter-spacing: -0.015em;
+  }
+  .lede {
+    font-family: var(--display);
+    font-style: italic;
+    font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+    line-height: 1.4;
+    color: var(--soft);
+    margin-top: 1.25rem;
+    max-width: 30ch;
+    text-wrap: balance;
+  }
+  .button {
+    display: inline-block;
+    margin-top: 2.75rem;
+    padding: 1rem 2.25rem;
+    background: var(--ink);
+    color: var(--wall);
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: background-color .2s, color .2s;
+  }
+  .button:hover { background: transparent; color: var(--ink); }
+
+  /* Portfolio: prints hung on a wall, middle column set lower */
+  .work {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 4.5vw, 4.5rem);
+    row-gap: clamp(3rem, 6vw, 6rem);
+    padding-bottom: clamp(3rem, 6vw, 5rem); /* room for the lowered column */
+  }
+  .work figure:nth-child(3n + 2) { position: relative; top: clamp(3rem, 6vw, 5rem); }
+  .frame {
+    aspect-ratio: 4 / 5;
+    background: var(--mount);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    padding: 0;
+  }
+  .frame img { width: 100%; height: 100%; object-fit: cover; }
+  .frame span {
+    font-family: var(--display);
+    font-style: italic;
+    color: var(--soft);
+    padding: 1rem;
+    text-align: center;
+  }
+  figcaption {
+    margin-top: 1rem;
+    font-size: .9375rem;
+    color: var(--soft);
+    text-align: center;
+  }
+
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+    gap: clamp(2.5rem, 8vw, 8rem);
+    align-items: center;
+    max-width: 68rem;
+    padding-top: var(--section);
+  }
+  h2 {
+    font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  .about p { margin-top: 1.5rem; max-width: 33rem; }
+
+  .contact {
+    text-align: center;
+    padding-block: var(--section) 5rem;
+    scroll-margin-top: 0;
+  }
+  .contact p { margin: 1.5rem auto 0; max-width: 32rem; color: var(--soft); }
+  .email {
+    display: inline-block;
+    margin-top: 2.5rem;
+    font-family: var(--display);
+    font-size: clamp(1.35rem, 4.2vw, 2.75rem);
+    line-height: 1.3;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--rule);
+    text-underline-offset: .3em;
+    overflow-wrap: anywhere;
+    transition: text-decoration-color .2s;
+  }
+  .email:hover { text-decoration-color: var(--ink); }
+
+  footer {
+    text-align: center;
+    font-size: .875rem;
+    color: var(--soft);
+    padding: 2rem var(--edge) 2.5rem;
+  }
+
+  .title { display: block; margin-top: .75rem; font-size: .34em; line-height: 1.3; letter-spacing: 0; color: var(--soft); }
+
+  /* Refinements */
+  ::selection { background: var(--ink); color: var(--wall); }
+  .hero h1, .contact h2 { text-wrap: balance; }
+  .frame { box-shadow: 0 30px 60px -40px rgb(60 52 40 / .45); }
+  .interlude { max-width: 62rem; text-align: center; padding-top: var(--section); }
+  .words {
+    font-family: var(--display);
+    font-size: clamp(1.875rem, 4.4vw, 3.5rem);
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  .about { padding-top: var(--section); }
+
+  .open { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .open:focus-visible { outline-offset: -8px; outline-color: #fff; }
+  .open img { transition: scale 1.6s cubic-bezier(.2,.7,.2,1); }
+  .open:hover img { scale: 1.04; }
+
+  .viewer {
+    width: 100%; height: 100%; max-width: none; max-height: none;
+    border: 0; padding: 4rem 1.5rem 2rem;
+    background: var(--wall); color: var(--ink);
+  }
+  .viewer[open] { display: grid; place-items: center; animation: fade .6s ease; }
+  .viewer figure { text-align: center; }
+  .viewer img { max-width: 100%; max-height: calc(100vh - 10rem); margin: 0 auto; }
+  .close {
+    position: absolute; top: 1.25rem; right: 1.5rem;
+    font: 500 1rem var(--body); color: var(--ink);
+    background: none; border: 0; padding: .5rem; cursor: pointer;
+  }
+
+  /* Motion. Only applied when the script runs and the visitor allows it. */
+  @keyframes fade { from { opacity: 0; } }
+  @keyframes rise { from { opacity: 0; translate: 0 1.75rem; filter: blur(8px); } }
+
+  .motion .hero > * { animation: rise 1.8s cubic-bezier(.2,.7,.2,1) both; }
+  .motion .hero .lede { animation-delay: .5s; }
+  .motion .hero .button { animation-delay: 1s; }
+
+  /* Photos unveil and develop, like a print coming up in the tray */
+  .motion .work .frame {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 1.5s cubic-bezier(.7,0,.2,1) var(--delay);
+  }
+  .motion .work .frame > * {
+    scale: 1.18; filter: sepia(.45) brightness(1.15) contrast(.85);
+    transition: scale 2.6s cubic-bezier(.2,.7,.2,1) var(--delay), filter 2.8s ease var(--delay);
+  }
+  .motion .work figure.in .frame { clip-path: inset(0); }
+  .motion .work figure.in .frame > * { scale: 1; filter: none; }
+  .motion .work figcaption { opacity: 0; transition: opacity 1.4s ease calc(var(--delay) + 1s); }
+  .motion .work figure.in figcaption { opacity: 1; }
+
+  .motion .about > *, .motion .contact > *, .motion footer {
+    opacity: 0; transform: translateY(2rem); filter: blur(6px);
+    transition: opacity 1.6s ease var(--delay, 0ms), transform 1.8s cubic-bezier(.2,.7,.2,1) var(--delay, 0ms), filter 1.6s ease var(--delay, 0ms);
+  }
+  .motion .about > .in, .motion .contact > .in, .motion footer.in { opacity: 1; transform: none; filter: none; }
+  .motion .about > :last-child { --delay: 250ms; }
+
+  @media print {
+    .motion * { opacity: 1 !important; clip-path: none !important; filter: none !important; transform: none !important; }
+  }
+
+  @media (max-width: 800px) {
+    .work { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: 0; }
+    .work figure:nth-child(3n + 2) { top: 0; }
+    .about { grid-template-columns: minmax(0, 1fr); }
+    .about .frame { width: min(100%, 24rem); margin-inline: auto; }
+  }
+  @media (max-width: 520px) {
+    .work { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <header class="hero wrap">
+    <h1>Paul Muadib Atreides <span class="title">Duke of Arrakis</span></h1>
+    <p class="lede">I have seen every possible future. In all the good ones, you hired me for your wedding.</p>
+    <a class="button" href="#contact">Summon the Duke</a>
+  </header>
+
+  <section class="work wrap" aria-label="Selected work">
+    <figure>
+      <div class="frame"><img src="photos/bouquet-kiss.png" alt="Bride and groom kissing behind a white bouquet on a lakeside platform" style="object-position: center 80%"></div>
+      <figcaption>The bouquet hides the kiss. I foresaw this and shot anyway</figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="photos/desert-walker.jpg" alt="A lone person walking across red desert sand towards rocky mountains" style="object-position: 85% center"></div>
+      <figcaption>Walking with rhythm. Do not try this at home</figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="photos/desert-canyon.jpg" alt="Sunlit sandstone cliffs above a slope of orange sand" style="object-position: 65% center"></div>
+      <figcaption>Venue visit. Excellent light, limited parking</figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><span>Your photo here</span></div>
+      <figcaption>A great house at peace. Rare. Suspicious, even</figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="photos/camels.jpg" alt="Saddled camels resting in the desert" style="object-position: 33% center"></div>
+      <figcaption>The wedding transport arrived early</figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><span>Your photo here</span></div>
+      <figcaption>Dancing without rhythm, so as not to attract worms</figcaption>
+    </figure>
+  </section>
+
+  <section class="interlude wrap">
+    <p class="words">I have led armies and ridden a sandworm, yet nothing has frightened me like a bride’s mother asking for one more group photo.</p>
+  </section>
+
+  <section class="about wrap" aria-labelledby="about-title">
+    <div class="frame"><span>The Duke, eyes very blue</span></div>
+    <div>
+      <h2 id="about-title">Hello, I’m Paul.</h2>
+      <p>I was raised to be a duke, trained to be a weapon and hailed as a messiah. Photography is the first job where people simply ask me to make them look taller.</p>
+      <p>My mother taught me the Voice. I use it only for “everybody look here.” You need not know how to pose. I have already seen how you will.</p>
+    </div>
+  </section>
+
+  <section class="contact wrap" id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Speak. I already know, but speak.</h2>
+    <p>Send your date, your venue and your house allegiance. Harkonnens pay in advance. Payment in spice is considered; payment in exposure is not.</p>
+    <a class="email" href="mailto:lisanalghaib@gmail.com?subject=Photography%20enquiry">lisanalghaib@gmail.com</a>
+  </section>
+</main>
+
+<footer>Desert photographs from Unsplash. © 2026 Paul Muadib Atreides Photography</footer>
+
+<dialog class="viewer" aria-label="Photograph">
+  <button type="button" class="close">Close</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+</dialog>
+
+<script>
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const wide = matchMedia('(min-width: 801px)');
+
+  // Click a photo to see it large
+  const viewer = document.querySelector('.viewer');
+  const large = viewer.querySelector('img');
+  document.querySelectorAll('.work .frame img').forEach(img => {
+    const open = document.createElement('button');
+    open.type = 'button';
+    open.className = 'open';
+    open.setAttribute('aria-label', 'View larger: ' + img.alt);
+    img.replaceWith(open);
+    open.append(img);
+    open.addEventListener('click', () => {
+      large.src = img.src;
+      large.alt = img.alt;
+      viewer.querySelector('figcaption').textContent = img.closest('figure').querySelector('figcaption').textContent;
+      viewer.showModal();
+    });
+  });
+  viewer.addEventListener('click', e => { if (e.target !== large) viewer.close(); });
+
+  if (still.matches || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('motion');
+
+  // Things arrive once, as they come into view
+  const seen = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      seen.unobserve(e.target);
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
+  const columns = [...document.querySelectorAll('.work figure')];
+  columns.forEach((f, i) => f.style.setProperty('--delay', (i % 3) * 180 + 'ms'));
+  document.querySelectorAll('.work figure, .about > *, .contact > *, footer').forEach(el => seen.observe(el));
+  document.querySelectorAll('.contact > *').forEach((el, i) => el.style.setProperty('--delay', i * 160 + 'ms'));
+
+  // The sentence inks in word by word as you read down
+  const line = document.querySelector('.words');
+  line.innerHTML = line.textContent.trim().split(/\s+/).map(w => '<span>' + w + '</span>').join(' ');
+  const words = [...line.children];
+
+  const hero = document.querySelector('.hero');
+  const clamp = n => Math.min(1, Math.max(0, n));
+  let queued = false;
+  function draw() {
+    queued = false;
+    const h = innerHeight;
+
+    // Hero recedes softly
+    const gone = clamp(scrollY / (hero.offsetHeight * 0.9));
+    hero.style.opacity = 1 - gone * 0.85;
+    hero.style.translate = '0 ' + gone * 48 + 'px';
+
+    // Columns drift at slightly different speeds
+    const work = document.querySelector('.work').getBoundingClientRect();
+    const through = clamp((h - work.top) / (h + work.height)) - 0.5;
+    columns.forEach((f, i) => {
+      f.style.translate = wide.matches ? '0 ' + through * [-20, -70, -40][i % 3] + 'px' : 'none';
+    });
+
+    // Also finishes if the page cannot scroll any further
+    const top = line.getBoundingClientRect().top;
+    const atEnd = scrollY + h >= document.documentElement.scrollHeight - 2;
+    const read = atEnd ? 1 : clamp((h * 0.9 - top) / (h * 0.5));
+    words.forEach((w, i) => w.style.opacity = 0.14 + 0.86 * clamp(read * (words.length + 4) - i) );
+  }
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  draw();
+})();
+</script>
+
+</body>
+</html>
