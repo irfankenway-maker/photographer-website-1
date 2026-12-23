@@ -120,20 +120,13 @@
     text-align: center;
   }
 
-  .about {
-    display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
-    gap: clamp(2.5rem, 8vw, 8rem);
-    align-items: center;
-    max-width: 68rem;
-    padding-top: var(--section);
-  }
+  .about { max-width: 46rem; text-align: center; }
   h2 {
     font-size: clamp(2.25rem, 4.5vw, 3.5rem);
     line-height: 1.12;
     text-wrap: balance;
   }
-  .about p { margin-top: 1.5rem; max-width: 33rem; }
+  .about p { margin: 1.5rem auto 0; max-width: 33rem; }
 
   .contact {
     text-align: center;
@@ -197,13 +190,32 @@
     background: none; border: 0; padding: .5rem; cursor: pointer;
   }
 
+  .service { margin-top: 1.25rem; font-weight: 500; letter-spacing: .04em; }
+  .warm { filter: sepia(.16) saturate(1.12); }
+  .email { padding-block: .5rem; }
+  .copy {
+    margin-top: 1rem; min-height: 44px; padding: .5rem 1.25rem;
+    font: 500 .9375rem var(--body); color: var(--ink);
+    background: none; border: 1px solid var(--rule); border-radius: 999px; cursor: pointer;
+  }
+  .copy:hover { border-color: var(--ink); }
+  .nav {
+    position: absolute; bottom: 1rem; width: 48px; height: 48px;
+    font: 400 2rem/1 var(--body); color: var(--ink);
+    background: none; border: 1px solid var(--rule); border-radius: 50%; cursor: pointer;
+  }
+  .prev { left: 1.5rem; }
+  .next { right: 1.5rem; }
+  .viewer { padding-bottom: 5rem; }
+  .viewer img { max-height: calc(100vh - 14rem); }
+
   /* Motion. Only applied when the script runs and the visitor allows it. */
   @keyframes fade { from { opacity: 0; } }
   @keyframes rise { from { opacity: 0; translate: 0 1.75rem; filter: blur(8px); } }
 
   .motion .hero > * { animation: rise 1.8s cubic-bezier(.2,.7,.2,1) both; }
   .motion .hero .lede { animation-delay: .5s; }
-  .motion .hero .button { animation-delay: 1s; }
+  .motion .hero .button { animation-delay: .4s; animation-duration: .9s; }
 
   /* Photos unveil and develop, like a print coming up in the tray */
   .motion .work .frame {
@@ -224,7 +236,6 @@
     transition: opacity 1.6s ease var(--delay, 0ms), transform 1.8s cubic-bezier(.2,.7,.2,1) var(--delay, 0ms), filter 1.6s ease var(--delay, 0ms);
   }
   .motion .about > .in, .motion .contact > .in, .motion footer.in { opacity: 1; transform: none; filter: none; }
-  .motion .about > :last-child { --delay: 250ms; }
 
   @media print {
     .motion * { opacity: 1 !important; clip-path: none !important; filter: none !important; transform: none !important; }
@@ -233,8 +244,6 @@
   @media (max-width: 800px) {
     .work { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: 0; }
     .work figure:nth-child(3n + 2) { top: 0; }
-    .about { grid-template-columns: minmax(0, 1fr); }
-    .about .frame { width: min(100%, 24rem); margin-inline: auto; }
   }
   @media (max-width: 520px) {
     .work { grid-template-columns: minmax(0, 1fr); }
@@ -250,13 +259,14 @@
 <main>
   <header class="hero wrap">
     <h1>Paul Muadib Atreides <span class="title">Duke of Arrakis</span></h1>
+    <p class="service">Wedding and portrait photography</p>
     <p class="lede">I have seen every possible future. In all the good ones, you hired me for your wedding.</p>
     <a class="button" href="#contact">Summon the Duke</a>
   </header>
 
   <section class="work wrap" aria-label="Selected work">
     <figure>
-      <div class="frame"><img src="photos/bouquet-kiss.png" alt="Bride and groom kissing behind a white bouquet on a lakeside platform" style="object-position: center 80%"></div>
+      <div class="frame"><img class="warm" src="photos/bouquet-kiss.png" alt="Bride and groom kissing behind a white bouquet on a lakeside platform" style="object-position: center 80%"></div>
       <figcaption>The bouquet hides the kiss. I foresaw this and shot anyway</figcaption>
     </figure>
     <figure>
@@ -264,11 +274,11 @@
       <figcaption>Walking with rhythm. Do not try this at home</figcaption>
     </figure>
     <figure>
-      <div class="frame"><img src="photos/desert-canyon.jpg" alt="Sunlit sandstone cliffs above a slope of orange sand" style="object-position: 65% center"></div>
-      <figcaption>Venue visit. Excellent light, limited parking</figcaption>
+      <div class="frame"><img class="warm" src="https://images.unsplash.com/photo-1539572442282-b62812d2422f?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Bride and groom holding each other barefoot on desert sand"></div>
+      <figcaption>Barefoot on hot sand. This is how you know it is love</figcaption>
     </figure>
     <figure>
-      <div class="frame"><img src="https://images.unsplash.com/photo-1720535822212-4efd8c50b1d7?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Bride and groom embracing on a cliff above a desert river bend, her dress flying in the wind" style="object-position: 30% center"></div>
+      <div class="frame"><img class="warm" src="https://images.unsplash.com/photo-1720535822212-4efd8c50b1d7?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Bride and groom embracing on a cliff above a desert river bend, her dress flying in the wind" style="object-position: 30% center"></div>
       <figcaption>A great house at peace. Rare. Suspicious, even</figcaption>
     </figure>
     <figure>
@@ -276,7 +286,7 @@
       <figcaption>The wedding transport arrived early</figcaption>
     </figure>
     <figure>
-      <div class="frame"><img src="https://images.unsplash.com/photo-1526098896559-3faac6860eb1?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Bride and groom dancing and laughing among desert boulders" style="object-position: 48% center"></div>
+      <div class="frame"><img class="warm" src="https://images.unsplash.com/photo-1526098896559-3faac6860eb1?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Bride and groom dancing and laughing among desert boulders" style="object-position: 48% center"></div>
       <figcaption>Dancing without rhythm, so as not to attract worms</figcaption>
     </figure>
   </section>
@@ -286,7 +296,6 @@
   </section>
 
   <section class="about wrap" aria-labelledby="about-title">
-    <div class="frame"><span>The Duke, eyes very blue</span></div>
     <div>
       <h2 id="about-title">Hello, I’m Paul.</h2>
       <p>I was raised to be a duke, trained to be a weapon and hailed as a messiah. Photography is the first job where people simply ask me to make them look taller.</p>
@@ -298,13 +307,16 @@
     <h2 id="contact-title">Speak. I already know, but speak.</h2>
     <p>Send your date, your venue and your house allegiance. Harkonnens pay in advance. Payment in spice is considered; payment in exposure is not.</p>
     <a class="email" href="mailto:lisanalghaib@gmail.com?subject=Photography%20enquiry">lisanalghaib@gmail.com</a>
+    <div><button type="button" class="copy" data-email="lisanalghaib@gmail.com" aria-live="polite">Copy email</button></div>
   </section>
 </main>
 
-<footer>Desert photographs from Unsplash, including Veronica Lybbert and Allison Heine. © 2026 Paul Muadib Atreides Photography</footer>
+<footer>Desert photographs from Unsplash, including Veronica Lybbert, Allison Heine and ian dooley. © 2026 Paul Muadib Atreides Photography</footer>
 
 <dialog class="viewer" aria-label="Photograph">
   <button type="button" class="close">Close</button>
+  <button type="button" class="nav prev" aria-label="Previous photo">&#8249;</button>
+  <button type="button" class="nav next" aria-label="Next photo">&#8250;</button>
   <figure><img alt=""><figcaption></figcaption></figure>
 </dialog>
 
@@ -324,13 +336,45 @@
     img.replaceWith(open);
     open.append(img);
     open.addEventListener('click', () => {
-      large.src = img.src;
-      large.alt = img.alt;
-      viewer.querySelector('figcaption').textContent = img.closest('figure').querySelector('figcaption').textContent;
+      show(photos.indexOf(img));
       viewer.showModal();
     });
   });
-  viewer.addEventListener('click', e => { if (e.target !== large) viewer.close(); });
+
+  const photos = [...document.querySelectorAll('.work .frame img')];
+  let current = 0;
+  function show(i) {
+    current = (i + photos.length) % photos.length;
+    const img = photos[current];
+    large.src = img.src;
+    large.alt = img.alt;
+    large.className = img.className;
+    viewer.querySelector('figcaption').textContent = img.closest('figure').querySelector('figcaption').textContent;
+  }
+  viewer.querySelector('.prev').addEventListener('click', () => show(current - 1));
+  viewer.querySelector('.next').addEventListener('click', () => show(current + 1));
+  viewer.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
+  let startX = null, swiped = false;
+  viewer.addEventListener('pointerdown', e => { startX = e.clientX; swiped = false; });
+  viewer.addEventListener('pointerup', e => {
+    if (startX === null) return;
+    const moved = e.clientX - startX;
+    startX = null;
+    if (Math.abs(moved) > 50) { swiped = true; show(current + (moved < 0 ? 1 : -1)); }
+  });
+  viewer.addEventListener('click', e => { if (!swiped && e.target !== large && !e.target.closest('.nav')) viewer.close(); });
+  large.draggable = false;
+  large.style.touchAction = 'pan-y';
+
+  const copy = document.querySelector('.copy');
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(copy.dataset.email); copy.textContent = 'Copied'; }
+    catch { copy.textContent = 'Select the address to copy'; }
+    setTimeout(() => copy.textContent = 'Copy email', 2000);
+  });
 
   if (still.matches || !('IntersectionObserver' in window)) return;
   document.documentElement.classList.add('motion');
@@ -376,7 +420,7 @@
     const top = line.getBoundingClientRect().top;
     const atEnd = scrollY + h >= document.documentElement.scrollHeight - 2;
     const read = atEnd ? 1 : clamp((h * 0.9 - top) / (h * 0.5));
-    words.forEach((w, i) => w.style.opacity = 0.14 + 0.86 * clamp(read * (words.length + 4) - i) );
+    words.forEach((w, i) => w.style.opacity = 0.45 + 0.55 * clamp(read * (words.length + 4) - i) );
   }
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
   addEventListener('scroll', queue, { passive: true });
